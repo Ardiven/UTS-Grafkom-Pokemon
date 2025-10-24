@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jolteon 3D - WebGL Realistic</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Arial', sans-serif;
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+        #info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+        #info h2 {
+            margin: 0 0 10px 0;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        button {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: #1a1a2e;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <button onclick="toggleAnimation()">Toggle Animation</button>
+        <button onclick="setCameraTarget('rock')">Reset (View Rock)</button>
+        <button onclick="setCameraTarget('jolteon')">Follow Jolteon</button>
+        <button onclick="setCameraTarget('glaceon')">Follow glaceon</button>
+        <button onclick="setCameraTarget('leafeon')">Follow leafeon</button>
+        <button onclick="setCameraTarget('eevee')">Follow eevee</button>
+        <button onclick="toggleWireframe()">Toggle Wireframe</button>
+    </div>
+    <canvas id="glCanvas"></canvas>
+    <script src="libs.js"></script>
+    <script src="lingkungan.js"></script>
+    <script src="jolteon.js"></script>
+    <script src="glaceon.js"></script>
+    <script src="leafeon.js"></script>
+    <script src="eevee.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
